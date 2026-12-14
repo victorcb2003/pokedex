@@ -294,7 +294,11 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @returns {{key: string, label: string, value: number}[]}
  */
 function getStats(rawStats) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  return rawStats.map(row => ({
+    key: row.stat,
+    label: STAT_LABELS[row.stat],
+    value: row.base_stat
+  }))
 }
 
 /**
