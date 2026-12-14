@@ -10,16 +10,16 @@
 // se charge que si la page est ouverte par un serveur local (une adresse en http://localhost),
 // pas en double-cliquant sur index.html (le navigateur refuse fetch sur les adresses file://).
 // const DATA_URL = 'data/';
-const DATA_URL = 'https://mickaellambert-training.github.io/pokedex-data/';
+const DATA_URL = "https://mickaellambert-training.github.io/pokedex-data/";
 
 /** Les libellés français des statistiques, dans l'ordre d'affichage (fourni, pour getStats). */
 const STAT_LABELS = {
-  hp: 'PV',
-  attack: 'ATQ',
-  defense: 'DÉF',
-  'special-attack': 'ATQ SPÉ',
-  'special-defense': 'DÉF SPÉ',
-  speed: 'VIT',
+  hp: "PV",
+  attack: "ATQ",
+  defense: "DÉF",
+  "special-attack": "ATQ SPÉ",
+  "special-defense": "DÉF SPÉ",
+  speed: "VIT",
 };
 
 // ---------- ★ Les petites transformations ----------
@@ -40,17 +40,17 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
-  if (typeof id != "number"){
-    throw `formatNumber : id est du mauvais type (${typeof id})`
+  if (typeof id != "number") {
+    throw `formatNumber : id est du mauvais type (${typeof id})`;
   }
-  if (id > 1000 || id < 0){
-    throw `formatNumber : id est pas dans la fenetre 0 - 1000`
+  if (id > 1000 || id < 0) {
+    throw `formatNumber : id est pas dans la fenetre 0 - 1000`;
   }
-  const nbr = 3 - Math.round(Math.log10(id)+0.5)
-  console.log(nbr, "b0".repeat(2), "a0".repeat(0))
-  const result = "0".repeat(Math.max(0,nbr)) + String(id)
+  const nbr = 3 - Math.round(Math.log10(id) + 0.5);
+  console.log(nbr, "b0".repeat(2), "a0".repeat(0));
+  const result = "0".repeat(Math.max(0, nbr)) + String(id);
 
-  return result
+  return result;
 }
 
 /**
@@ -73,6 +73,15 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  let result;
+  names.forEach((name) => {
+    console.log(name.language, name.language == "fr");
+    if (true) {
+      result = name.name;
+      return;
+    }
+  });
+  return result ? result : "Not find";
 }
 
 /**
@@ -98,6 +107,16 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  console.log(sprites);
+  try {
+    return sprites?.other["official-artwork"]?.front_default
+      ? sprites?.other["official-artwork"]?.front_default
+      : sprites?.sprites.front_default
+        ? sprites?.front_default
+        : null;
+  } catch (err) {
+    console.log(err);
+  }
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -118,6 +137,7 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  return String(decimeters / 10).replace(".",",") + " m"
 }
 
 /**
@@ -136,6 +156,11 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  let result = String(parseFloat(hectograms/10))
+  if (parseInt(result) == parseFloat(result)){
+    result+=',0'
+  }
+  return result.replace(".",",") + ' kg'
 }
 
 /**
@@ -164,6 +189,17 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  let last_description;
+  descriptions.forEach(desc =>{
+    if (desc?.language == "fr"){
+      last_description = desc?.flavor_text
+    }
+  })
+  if (last_description){
+    return last_description.replace(/[\n\f]/g, " ")
+  } else {
+    return ""
+  }
 }
 
 /**
@@ -287,14 +323,14 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
   // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
   return {
     id: rawPokemon.id,
-    number: '', // TODO formatNumber
-    name: '', // TODO getFrenchName
+    number: "", // TODO formatNumber
+    name: "", // TODO getFrenchName
     types: [], // TODO getTypes
-    height: '', // TODO formatHeight
-    weight: '', // TODO formatWeight
+    height: "", // TODO formatHeight
+    weight: "", // TODO formatWeight
     abilities: [], // TODO getAbilities
-    description: '', // TODO getDescription
-    image: '', // TODO getImage
+    description: "", // TODO getDescription
+    image: "", // TODO getImage
     stats: [], // TODO getStats
   };
 }
