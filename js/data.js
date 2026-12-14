@@ -76,12 +76,12 @@ function getFrenchName(names) {
   let result;
   names.forEach((name) => {
     console.log(name.language, name.language == "fr");
-    if (true) {
+    if (name.language == "fr") {
       result = name.name;
       return;
     }
   });
-  return result ? result : "Not find";
+  return result ? result : "";
 }
 
 /**
