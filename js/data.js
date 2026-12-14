@@ -111,7 +111,7 @@ function getImage(sprites) {
   try {
     return sprites?.other["official-artwork"]?.front_default
       ? sprites?.other["official-artwork"]?.front_default
-      : sprites?.sprites.front_default
+      : sprites?.front_default
         ? sprites?.front_default
         : null;
   } catch (err) {
