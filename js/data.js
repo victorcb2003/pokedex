@@ -137,7 +137,7 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
-  return String(decimeters / 10).replace(".",",") + " m"
+  return (decimeters / 10).toFixed(1).replace(".",",") + " m"
 }
 
 /**
