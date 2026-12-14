@@ -196,7 +196,7 @@ function getDescription(descriptions) {
     }
   })
   if (last_description){
-    return last_description.replace(/[\n\f]/g, " ")
+    return last_description.replace(/\s+/g, " ").trim()
   } else {
     return ""
   }
