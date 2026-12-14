@@ -46,8 +46,9 @@ function formatNumber(id) {
   if (id > 1000 || id < 0){
     throw `formatNumber : id est pas dans la fenetre 0 - 1000`
   }
-  const nbr = Math.log10(id)
-  const result = (max(0,nbr)) * "0" + id
+  const nbr = 3 - Math.round(Math.log10(id)+0.5)
+  console.log(nbr, "b0".repeat(2), "a0".repeat(0))
+  const result = "0".repeat(Math.max(0,nbr)) + String(id)
 
   return result
 }
