@@ -129,8 +129,17 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+  const query = normalize(criteria.query.trim());
+  const visible = allPokemons.filter((pokemon) => {
+    if (query.startsWith('#')) {
+      return `#${pokemon.number}`.startsWith(query);
+    }
+    return normalize(pokemon.name).includes(query);
+  });
+  if (criteria.sort === 'name') {
+    return visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  }
+  return visible.sort((a, b) => a.id - b.id);
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
