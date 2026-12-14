@@ -226,7 +226,14 @@ function getDescription(descriptions) {
  * @returns {{key: string, label: string}[]}
  */
 function getTypes(rawTypes, typesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawTypes.map(row => {
+    const key = row.type?.name ?? row.type
+    const found = typesList.find(t => t.name === key)
+    return {
+      key,
+      label: found?.names?.fr ?? key
+    }
+  })
 }
 
 /**
