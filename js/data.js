@@ -40,6 +40,16 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  if (typeof id != "number"){
+    throw `formatNumber : id est du mauvais type (${typeof id})`
+  }
+  if (id > 1000 || id < 0){
+    throw `formatNumber : id est pas dans la fenetre 0 - 1000`
+  }
+  const nbr = Math.log10(id)
+  const result = (max(0,nbr)) * "0" + id
+
+  return result
 }
 
 /**
